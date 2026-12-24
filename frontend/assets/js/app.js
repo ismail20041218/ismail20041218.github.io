@@ -62,7 +62,7 @@
       }
     ],
     certificates: [
-      { title: "Dies Natalis IKM-ITERA Ke-10", sub: "Ketua Subdivisi Eksternal · Des 2025", img: "./assets/img/certs/cert-1.jpg" },
+      { title: "Dies Natalis IKM-ITERA Ke-10", sub: "Ketua Subdivisi Eksternal · Des 2025", img: "./assets/img/certs/cert-1.png" },
       { title: "Certificate #2", sub: "Upload: assets/img/certs/cert-2.png", img: "./assets/img/certs/cert-2.png" },
       { title: "Certificate #3", sub: "Upload: assets/img/certs/cert-3.png", img: "./assets/img/certs/cert-3.png" },
       { title: "Certificate #4", sub: "Upload: assets/img/certs/cert-4.png", img: "./assets/img/certs/cert-4.png" },

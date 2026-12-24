@@ -63,8 +63,8 @@
     ],
     certificates: [
       { title: "Dies Natalis IKM-ITERA Ke-10", sub: "Ketua Subdivisi Eksternal · Des 2025", img: "./assets/img/certs/cert-1.png" },
-      { title: "Certificate #2", sub: "Upload: assets/img/certs/cert-2.png", img: "./assets/img/certs/cert-2.png" },
-      { title: "Certificate #3", sub: "Upload: assets/img/certs/cert-3.png", img: "./assets/img/certs/cert-3.png" },
+      { title: "IKM Baliak Ka Nagari 2024", sub: "Panitia Mahasiswa · 5–20 Jan 2024", img: "./assets/img/certs/cert-2.png" },
+      { title: "IKM Baliak Ka Nagari 2025", sub: "Partisipan · 3–20 Jan 2025", img: "./assets/img/certs/cert-3.png" },
       { title: "Certificate #4", sub: "Upload: assets/img/certs/cert-4.png", img: "./assets/img/certs/cert-4.png" },
       { title: "Certificate #5", sub: "Upload: assets/img/certs/cert-5.png", img: "./assets/img/certs/cert-5.png" },
       { title: "Certificate #6", sub: "Upload: assets/img/certs/cert-6.png", img: "./assets/img/certs/cert-6.png" }

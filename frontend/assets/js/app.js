@@ -12,7 +12,7 @@
       "ERA5 & GIS Analysis"
     ],
     aboutText:
-      "Saya adalah mahasiswa Program Studi Sains Atmosfer Institut Teknologi Sumatera (ITERA) yang memiliki minat pada kajian atmosfer, khususnya analisis serta pemodelan cuaca dan iklim. Selain aktif dalam kegiatan akademik, saya juga terlibat dalam organisasi kemahasiswaan (HIMASAKA Arkananta & IKM ITERA) yang membentuk kemampuan kerja sama tim, tanggung jawab, dan manajemen waktu.",
+      "Mahasiswa aktif Program Studi Sains Atmosfer Institut Teknologi Sumatera (ITERA) dengan minat pada analisis serta pemodelan cuaca dan iklim. Di bidang organisasi, saya aktif sebagai Staf Ahli Hubungan Luar HIMASAKA Arkananta yang menjembatani relasi dan kunjungan antarhimpunan, serta Staf Ahli Divisi Tari dan Humas Eksternal IKM ITERA yang menangani penampilan seni, kepanitiaan, dan komunikasi eksternal acara kampus.",
     stats: [
       { ico: "</>", value: 2, label: "TOTAL PROJECTS", sub: "Spatial & wind energy analysis" },
       { ico: "🏅", value: 6, label: "CERTIFICATES", sub: "Template ready to fill" },

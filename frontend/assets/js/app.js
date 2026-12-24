@@ -265,3 +265,71 @@
 
   document.addEventListener("DOMContentLoaded", init);
 })();
+
+  // === Organizational Experience Data & Render ===
+  const ORG_DATA = [
+    {
+      role: "Staf Divisi Hubungan Luar",
+      org: "HIMASAKA Arkananta",
+      period: "Jun 2025 – Sekarang",
+      desc: "Berperan dalam kegiatan relasi antarhimpunan, kunjungan, dan pengabdian masyarakat himpunan mahasiswa Sains Atmosfer ITERA.",
+      highlights: [
+        "Ramah tamah dengan Himpunan Mahasiswa Meteorologi ITB",
+        "Ramah tamah dengan HMSD (Himpunan Mahasiswa Sains Data)",
+        "HIMASAKA Mengabdi 2025",
+        "HIMASAKA Visit 2025"
+      ],
+      photos: [
+        { label: "Ramah Tamah HMME ITB", hint: "assets/img/org/himasaka-1.jpg", src: "./assets/img/org/himasaka-1.jpg" },
+        { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" },
+        { label: "HIMASAKA Visit 2025", hint: "assets/img/org/himasaka-3.jpg", src: "./assets/img/org/himasaka-3.jpg" }
+      ]
+    },
+    {
+      role: "Staf Ahli Divisi Tari",
+      org: "Ikatan Keluarga Minangkabau (IKM) ITERA",
+      period: "Feb 2024 – Feb 2026",
+      desc: "Aktif dalam kegiatan seni pertunjukan, kepanitiaan, dan kehumasan eksternal unit kegiatan mahasiswa daerah.",
+      highlights: [
+        "Penampilan pada CUI PPLK 2024 dan 2025",
+        "Ikut lomba ITERA Art Contest 2024 dan 2025",
+        "Penanggung Jawab IKM Baliak Nagari 2025",
+        "Kasubdiv Humas Eksternal Dies IKM ITERA ke-10"
+      ],
+      photos: [
+        { label: "CUI PPLK 2024 / 2025", hint: "assets/img/org/ikm-1.jpg", src: "./assets/img/org/ikm-1.jpg" },
+        { label: "ITERA Art Contest", hint: "assets/img/org/ikm-2.jpg", src: "./assets/img/org/ikm-2.jpg" },
+        { label: "IKM Baliak Nagari / Dies", hint: "assets/img/org/ikm-3.jpg", src: "./assets/img/org/ikm-3.jpg" }
+      ]
+    }
+  ];
+
+  const renderOrganizations = () => {
+    const wrap = document.getElementById("orgList");
+    if (!wrap) return;
+    wrap.innerHTML = ORG_DATA.map((o) => `
+      <article class="org-card">
+        <div class="org-head">
+          <div>
+            <h3 class="org-role">${o.role}</h3>
+            <p class="org-name">${o.org}</p>
+          </div>
+          <span class="org-period">${o.period}</span>
+        </div>
+        <p class="org-desc">${o.desc}</p>
+        <ul class="org-highlights">${o.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
+        <p class="org-gallery-title">Dokumentasi Kegiatan</p>
+        <div class="org-gallery">
+          ${o.photos.map((ph) => `
+            <div class="org-photo">
+              <div class="org-photo-ph">
+                <span style="font-size:1.35rem">📷</span>
+                <strong>${ph.label}</strong>
+                <span>${ph.hint}</span>
+              </div>
+              <img src="${ph.src}" alt="${ph.label}" onerror="this.remove()" loading="lazy" />
+            </div>`).join("")}
+        </div>
+      </article>`).join("");
+  };
+  document.addEventListener("DOMContentLoaded", renderOrganizations);

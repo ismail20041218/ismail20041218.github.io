@@ -1,277 +1,266 @@
 (() => {
-  const ICONS = {
-    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-    wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
-    "cloud-rain": '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6M12 16v6"/>',
-    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
-    code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-    server: '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/>'
+  const DEFAULT_DATA = {
+    profile: {
+      brand: "Ismail.",
+      name: "Ismail",
+      email: "ismail.123290048@student.itera.ac.id",
+      photo_url: "./assets/img/foto.png"
+    },
+    typing: [
+      "Sains Atmosfer Student",
+      "Weather & Climate Modeling",
+      "ERA5 & GIS Analysis"
+    ],
+    aboutText:
+      "Saya adalah mahasiswa Program Studi Sains Atmosfer Institut Teknologi Sumatera (ITERA) yang memiliki minat pada kajian atmosfer, khususnya analisis serta pemodelan cuaca dan iklim. Selain aktif dalam kegiatan akademik, saya juga terlibat dalam organisasi kemahasiswaan (HIMASAKA Arkananta & IKM ITERA) yang membentuk kemampuan kerja sama tim, tanggung jawab, dan manajemen waktu.",
+    stats: [
+      { ico: "</>", value: 2, label: "TOTAL PROJECTS", sub: "Spatial & wind energy analysis" },
+      { ico: "🏅", value: 6, label: "CERTIFICATES", sub: "Template ready to fill" },
+      { ico: "🌐", value: 3, label: "YEARS OF EXPERIENCE", sub: "Atmospheric science journey" }
+    ],
+    projects: [
+      {
+        id: "energi-angin-sumut",
+        title: "Analisis Potensi Energi Angin di Sumatera Utara",
+        short: "Mengolah data angin ERA5 dengan Python, ArcGIS, dan wind rose untuk mengidentifikasi potensi PLTB.",
+        desc: "Mengolah dan menganalisis data angin ERA5 untuk mengidentifikasi potensi energi angin sebagai dasar pengembangan PLTB. Menggunakan Python untuk ekstraksi dan analisis data, serta ArcGIS dan wind rose untuk visualisasi dan penentuan lokasi optimal turbin angin.",
+        image: "./assets/img/projects/energi-angin-sumut.png",
+        demo: "",
+        tech: ["Python", "ERA5", "ArcGIS", "Wind Rose"],
+        features: [
+          "Ekstraksi dan pengolahan deret waktu data angin ERA5 menggunakan Python.",
+          "Visualisasi distribusi arah dan kecepatan angin menggunakan wind rose.",
+          "Pemetaan spasial ArcGIS untuk menentukan lokasi optimal turbin angin."
+        ]
+      },
+      {
+        id: "das-banjir-bogor",
+        title: "Pemetaan DAS dan Daerah Rawan Banjir Kota Bogor",
+        short: "Analisis spasial berbasis DEM dan curah hujan untuk delineasi DAS serta identifikasi area berisiko banjir.",
+        desc: "Mengembangkan peta Daerah Aliran Sungai (DAS) dan zona rawan banjir di Kota Bogor melalui analisis spasial berbasis DEM dan data curah hujan. Melakukan delineasi DAS, analisis flow direction dan slope, serta overlay data hidrometeorologi.",
+        image: "./assets/img/projects/das-bogor.png",
+        demo: "",
+        tech: ["ArcGIS", "DEM", "Global Mapper", "Hidrometeorologi"],
+        features: [
+          "Delineasi Daerah Aliran Sungai (DAS) Kota Bogor berbasis DEM.",
+          "Analisis flow direction, kemiringan lereng (slope), dan kontur.",
+          "Overlay data curah hujan untuk identifikasi zona rawan banjir."
+        ]
+      },
+      {
+        id: "project-template-3",
+        title: "Project Slot #3 (Template)",
+        short: "Tambahkan proyek berikutnya seperti Cakrawala Cuaca, WRF-Chem, atau Kerja Praktik BRIN di sini.",
+        desc: "Slot proyek cadangan agar grid 3 kolom selalu simetris seperti pada konsep referensi. Ubah teks dan tambahkan screenshot ke frontend/assets/img/projects/.",
+        image: "./assets/img/projects/project-3.png",
+        demo: "https://cakrawalacuaca.my.id",
+        tech: ["HTML", "CSS", "JavaScript", "Python"],
+        features: [
+          "Siap dihubungkan dengan link Live Demo dan GitHub.",
+          "Mendukung gambar thumbnail otomatis dari folder assets/img/projects/."
+        ]
+      }
+    ],
+    certificates: [
+      { title: "Certificate #1", sub: "Upload: assets/img/certs/cert-1.png", img: "./assets/img/certs/cert-1.png" },
+      { title: "Certificate #2", sub: "Upload: assets/img/certs/cert-2.png", img: "./assets/img/certs/cert-2.png" },
+      { title: "Certificate #3", sub: "Upload: assets/img/certs/cert-3.png", img: "./assets/img/certs/cert-3.png" },
+      { title: "Certificate #4", sub: "Upload: assets/img/certs/cert-4.png", img: "./assets/img/certs/cert-4.png" },
+      { title: "Certificate #5", sub: "Upload: assets/img/certs/cert-5.png", img: "./assets/img/certs/cert-5.png" },
+      { title: "Certificate #6", sub: "Upload: assets/img/certs/cert-6.png", img: "./assets/img/certs/cert-6.png" }
+    ],
+    stack: [
+      { abbr: "Py", name: "Python" },
+      { abbr: "WRF", name: "WRF Model" },
+      { abbr: "ERA", name: "ERA5" },
+      { abbr: "GIS", name: "ArcGIS" },
+      { abbr: "GM", name: "Global Mapper" },
+      { abbr: "OG", name: "OpenGrADS" },
+      { abbr: "NC", name: "NetCDF" },
+      { abbr: "HTML", name: "HTML" },
+      { abbr: "CSS", name: "CSS" },
+      { abbr: "JS", name: "JavaScript" },
+      { abbr: "GIT", name: "Git & GitHub" },
+      { abbr: "LNX", name: "Linux / WSL" }
+    ]
   };
 
-  const state = { portfolio: null, github: null, category: "Semua", query: "" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const iconSvg = (name, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.globe}</svg>`;
 
-  const showToast = (msg) => {
+  const toast = (msg) => {
     const el = document.getElementById("toast");
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { el.hidden = true; }, 2400);
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { el.hidden = true; }, 2400);
   };
 
-  const setupTheme = () => {
-    const saved = localStorage.getItem("portfolio-theme");
-    const initial = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.dataset.theme = initial;
-    document.getElementById("themeToggle")?.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem("portfolio-theme", next);
-    });
+  const startTyping = (words) => {
+    const el = document.getElementById("typeTarget");
+    if (!el || !words.length) return;
+    let wi = 0, ci = 0, del = false;
+    const tick = () => {
+      const word = words[wi];
+      el.textContent = del ? word.slice(0, ci--) : word.slice(0, ++ci);
+      if (!del && ci === word.length) { del = true; return setTimeout(tick, 1400); }
+      if (del && ci < 0) { del = false; ci = 0; wi = (wi + 1) % words.length; return setTimeout(tick, 350); }
+      setTimeout(tick, del ? 45 : 80);
+    };
+    tick();
   };
 
-  const setupNav = () => {
-    const btn = document.getElementById("navToggle");
-    const menu = document.getElementById("navMenu");
-    if (!btn || !menu) return;
-    btn.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
-      btn.setAttribute("aria-expanded", String(open));
-    });
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-      menu.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }));
-  };
-
-  const renderMedia = (p, cls) => {
-    const img = p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.title)}" loading="lazy" />` : "";
-    return `
-      <div class="media-wrap media-${esc(p.theme || "ocean")} ${cls}">
-        ${img}
-        <div class="media-top"><span class="media-chip">${esc(p.category)}</span><span class="media-chip">${esc(p.period)}</span></div>
-        <div class="media-bottom"><span class="media-icon">${iconSvg(p.icon, 22)}</span><span class="media-chip">${esc((p.datasets && p.datasets[0]) || "Dataset")}</span></div>
+  const openDetail = (p) => {
+    const overlay = document.getElementById("detailOverlay");
+    const box = document.getElementById("detailContent");
+    if (!overlay || !box) return;
+    box.innerHTML = `
+      <div>
+        <h2 class="detail-title grad-text" id="detailTitle">${esc(p.title)}</h2>
+        <p class="detail-desc">${esc(p.desc)}</p>
+        <div class="detail-stats">
+          <div class="detail-stat-box"><strong>${p.tech.length}</strong><span>Total Teknologi</span></div>
+          <div class="detail-stat-box"><strong>${p.features.length}</strong><span>Fitur Utama</span></div>
+        </div>
+        <div class="hero-btns">
+          ${p.demo ? `<a class="btn-grad" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : ""}
+          <a class="btn-dark" href="https://github.com/ismail20041218" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="pill-row">${p.tech.map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div>
+      </div>
+      <div>
+        <div class="project-thumb" style="border-radius:16px;height:220px;border:1px solid var(--border)">
+          <span class="thumb-label">${esc(p.title)}</span>
+        </div>
+        <div class="detail-features">
+          <h4>☆ Key Features</h4>
+          <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+        </div>
       </div>`;
-  };
-
-  const closeModal = () => {
-    const modal = document.getElementById("projectModal");
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  };
-
-  const openModal = (p) => {
-    const modal = document.getElementById("projectModal");
-    const body = document.getElementById("modalBody");
-    if (!modal || !body || !p) return;
-    const linksHtml = (p.links || []).map((l) => `<a class="btn btn-sm btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
-    const highlights = (p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("");
-    const tags = [...(p.datasets || []), ...(p.stack || [])].map((t) => `<span class="tag">${esc(t)}</span>`).join("");
-    body.innerHTML = `
-      ${renderMedia(p, "modal-media")}
-      <div class="modal-body-inner">
-        <div class="project-meta"><span>${esc(p.category)}</span><span>${esc(p.period)}</span></div>
-        <h3 id="modalTitle">${esc(p.title)}</h3>
-        <p class="project-desc">${esc(p.summary)}</p>
-        ${highlights ? `<ul class="modal-list">${highlights}</ul>` : ""}
-        <div class="tag-row">${tags}</div>
-        <div class="project-footer">${linksHtml}<button type="button" class="btn btn-sm btn-secondary" data-close-modal>Tutup</button></div>
-      </div>`;
-    body.querySelector("[data-close-modal]")?.addEventListener("click", closeModal);
-    modal.hidden = false;
+    overlay.hidden = false;
     document.body.style.overflow = "hidden";
   };
 
-  const renderProjects = () => {
-    const all = state.portfolio?.projects || [];
-    const q = state.query.trim().toLowerCase();
-    const filtered = all.filter((p) => {
-      const catOk = state.category === "Semua" || p.category === state.category;
-      const hay = `${p.title} ${p.summary} ${p.category} ${(p.stack || []).join(" ")} ${(p.datasets || []).join(" ")}`.toLowerCase();
-      return catOk && (!q || hay.includes(q));
-    });
-
-    const countEl = document.getElementById("projectsCount");
-    if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari ${all.length} proyek`;
-
-    const featWrap = document.getElementById("projectsFeatured");
-    const grid = document.getElementById("projectsGrid");
-    if (!featWrap || !grid) return;
-
-    const featured = state.category === "Semua" && !q ? filtered.find((p) => p.featured) : null;
-    const rest = featured ? filtered.filter((p) => p.id !== featured.id) : filtered;
-    grid.classList.toggle("projects-grid-2", rest.length <= 2 && rest.length > 0);
-
-    const actionBtns = (p) => {
-      const ext = (p.links || []).map((l) => `<a class="btn btn-sm btn-primary" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
-      return `${ext}<button type="button" class="btn btn-sm btn-secondary" data-detail="${esc(p.id)}">Detail</button>`;
-    };
-
-    featWrap.innerHTML = featured ? `
-      <article class="featured-card">
-        ${renderMedia(featured, "featured-media")}
-        <div class="featured-body">
-          <div class="project-meta"><span>Unggulan · ${esc(featured.category)}</span><span>${esc(featured.period)}</span></div>
-          <h3 class="project-title">${esc(featured.title)}</h3>
-          <p class="project-desc">${esc(featured.summary)}</p>
-          <div class="tag-row">${(featured.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <div class="project-footer">${actionBtns(featured)}</div>
-        </div>
-      </article>` : "";
-
-    grid.innerHTML = rest.length ? rest.map((p) => `
-      <article class="project-card">
-        ${renderMedia(p, "project-media")}
-        <div class="project-body">
-          <div class="project-meta"><span>${esc(p.category)}</span><span>${esc(p.period)}</span></div>
-          <h3 class="project-title">${esc(p.title)}</h3>
-          <p class="project-desc">${esc(p.summary)}</p>
-          <div class="tag-row">${(p.stack || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <div class="project-footer">${actionBtns(p)}</div>
-        </div>
-      </article>`).join("") : `<div class="empty-state">Tidak ada proyek yang cocok dengan pencarian "${esc(state.query)}".</div>`;
-
-    document.querySelectorAll("[data-detail]").forEach((btn) => btn.addEventListener("click", () => {
-      openModal(all.find((x) => x.id === btn.dataset.detail));
-    }));
+  const renderComments = () => {
+    const list = document.getElementById("commentList");
+    const count = document.getElementById("commentCount");
+    const items = JSON.parse(localStorage.getItem("ismail-portfolio-comments") || "[]");
+    if (count) count.textContent = `(${items.length})`;
+    if (!list) return;
+    list.innerHTML = items.length
+      ? items.map((c) => `<div class="comment-item"><strong>${esc(c.name)}</strong><p>${esc(c.text)}</p></div>`).join("")
+      : `<div class="comment-item"><span style="color:var(--muted);font-size:0.82rem">Belum ada komentar. Jadilah yang pertama!</span></div>`;
   };
 
-  const renderFilters = () => {
-    const all = state.portfolio?.projects || [];
-    const bar = document.getElementById("filterBar");
-    if (!bar) return;
-    const cats = ["Semua", ...new Set(all.map((p) => p.category))];
-    bar.innerHTML = cats.map((cat) => {
-      const n = cat === "Semua" ? all.length : all.filter((p) => p.category === cat).length;
-      return `<button type="button" class="filter-pill ${state.category === cat ? "active" : ""}" data-cat="${esc(cat)}">${esc(cat)} <span class="filter-count">${n}</span></button>`;
-    }).join("");
-    bar.querySelectorAll("[data-cat]").forEach((btn) => btn.addEventListener("click", () => {
-      state.category = btn.dataset.cat;
-      renderFilters();
-      renderProjects();
-    }));
-  };
+  const init = () => {
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    document.getElementById("aboutText").textContent = DEFAULT_DATA.aboutText;
+    startTyping(DEFAULT_DATA.typing);
 
-  const renderPortfolio = (data) => {
-    const { profile, stats, about, education, experience, skills, architecture, meta } = data;
-    document.getElementById("heroLocation").textContent = `${profile.location} · ${profile.badge}`;
-    document.getElementById("heroCoords").textContent = profile.coords;
-    document.getElementById("heroName").textContent = profile.name;
-    document.getElementById("heroRole").textContent = profile.role || "Mahasiswa Sains Atmosfer — ITERA";
-    document.getElementById("heroHeadline").innerHTML = `Halo, saya ${esc(profile.name)}.<br />${esc(profile.headline)}`;
-    document.getElementById("heroLead").textContent = profile.lead;
-    document.getElementById("heroSyncText").textContent = meta?.built_at_wib || "Siap";
+    // Hide splash after 1.7s
+    setTimeout(() => document.getElementById("splash")?.classList.add("done"), 1700);
 
-    const avatar = document.getElementById("heroAvatar");
-    if (profile.photo_url) {
-      avatar.innerHTML = `<img src="${esc(profile.photo_url)}" alt="Foto ${esc(profile.name)}" />`;
-      avatar.querySelector("img")?.addEventListener("error", () => { avatar.textContent = profile.initials; });
-    } else {
-      avatar.textContent = profile.initials;
+    // Auto-load photo if exists
+    const ring = document.getElementById("photoRing");
+    if (ring) {
+      const testImg = new Image();
+      testImg.onload = () => { ring.innerHTML = `<img src="${DEFAULT_DATA.profile.photo_url}" alt="Foto Ismail" />`; };
+      testImg.src = DEFAULT_DATA.profile.photo_url;
     }
 
-    document.getElementById("heroStats").innerHTML = stats.map((s) => `<div class="stat-tile"><span class="stat-value">${esc(s.value)}</span><span class="stat-label">${esc(s.label)}</span></div>`).join("");
-    document.getElementById("aboutEyebrow").textContent = about.eyebrow;
-    document.getElementById("aboutTitle").textContent = about.title;
-    document.getElementById("aboutStory").innerHTML = about.paragraphs.map((t) => `<p>${esc(t)}</p>`).join("");
-    document.getElementById("aboutPillars").innerHTML = about.pillars.map((pl) => `<div class="pillar-card"><div class="pillar-icon">${iconSvg(pl.icon, 20)}</div><div><h3>${esc(pl.title)}</h3><p>${esc(pl.desc)}</p></div></div>`).join("");
-
-    document.getElementById("educationList").innerHTML = (education || []).map((ed) => `
-      <article class="edu-card">
-        <div class="timeline-period">${esc(ed.period)}</div>
-        <h4>${esc(ed.institution)}</h4>
-        <p class="edu-detail">${esc(ed.detail)}</p>
-        <p class="edu-loc">${esc(ed.location)}</p>
-      </article>`).join("");
-
-    document.getElementById("experienceList").innerHTML = (experience || []).map((e) => `
-      <article class="timeline-item">
-        <div class="timeline-period">${esc(e.period)}</div>
-        <div class="timeline-content">
-          <h3>${esc(e.role)}</h3>
-          <p class="timeline-org">${esc(e.org)}</p>
-          <p>${esc(e.desc)}</p>
-          ${e.highlights?.length ? `<ul class="timeline-list">${e.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-        </div>
-      </article>`).join("");
-
-    document.getElementById("skillsGrid").innerHTML = (skills || []).map((s, idx) => {
-      const wide = skills.length % 2 === 1 && idx === skills.length - 1 ? " skill-card-wide" : "";
-      return `
-        <div class="skill-card${wide}">
-          <div class="skill-head"><span class="pillar-icon">${iconSvg(s.icon, 19)}</span><h3>${esc(s.category)}</h3></div>
-          ${s.desc ? `<p class="skill-desc">${esc(s.desc)}</p>` : ""}
-          <div class="skill-tags">${(s.items || []).map((it) => `<span class="skill-tag">${esc(it)}</span>`).join("")}</div>
-        </div>`;
-    }).join("");
-
-    document.getElementById("archGrid").innerHTML = (architecture || []).map((a) => `
-      <div class="arch-card">
-        <div class="arch-top"><span class="arch-step">${esc(a.step)}</span><span class="arch-layer">${esc(a.layer)}</span></div>
-        <h3>${esc(a.title)}</h3>
-        <p>${esc(a.desc)}</p>
+    // Stats
+    document.getElementById("statsRow").innerHTML = DEFAULT_DATA.stats.map((s) => `
+      <div class="stat-card">
+        <div class="stat-top"><span class="stat-ico">${esc(s.ico)}</span><span class="stat-num">${esc(s.value)}</span></div>
+        <div class="stat-label">${esc(s.label)}</div>
+        <div class="stat-sub">${esc(s.sub)}</div>
       </div>`).join("");
 
-    const email = profile.email;
-    document.getElementById("contactEmail").textContent = email;
-    document.getElementById("contactMailBtn").href = `mailto:${email}`;
-    document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(email); showToast("Alamat email disalin!"); }
-      catch { showToast(email); }
+    // Projects
+    const pGrid = document.getElementById("projectsGrid");
+    pGrid.innerHTML = DEFAULT_DATA.projects.map((p) => `
+      <article class="project-card">
+        <div class="project-thumb">
+          <span class="thumb-label">${esc(p.title)}</span>
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" onerror="this.remove()" loading="lazy" />
+        </div>
+        <div class="project-body">
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.short)}</p>
+          <div class="project-actions">
+            ${p.demo ? `<a class="link-demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : `<span style="font-size:0.78rem;color:var(--muted)">Preview Ready</span>`}
+            <button type="button" class="btn-details" data-id="${esc(p.id)}">Details →</button>
+          </div>
+        </div>
+      </article>`).join("");
+
+    pGrid.querySelectorAll("[data-id]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const found = DEFAULT_DATA.projects.find((x) => x.id === btn.dataset.id);
+        if (found) openDetail(found);
+      })
+    );
+
+    // Certificates (placeholder template + auto image)
+    document.getElementById("certsGrid").innerHTML = DEFAULT_DATA.certificates.map((c) => `
+      <div class="cert-card">
+        <div class="cert-placeholder">
+          <span style="font-size:1.5rem">🏅</span>
+          <strong>${esc(c.title)}</strong>
+          <span>${esc(c.sub)}</span>
+        </div>
+        <img src="${esc(c.img)}" alt="${esc(c.title)}" onerror="this.remove()" loading="lazy" />
+      </div>`).join("");
+
+    // Tech Stack
+    document.getElementById("stackGrid").innerHTML = DEFAULT_DATA.stack.map((t) => `
+      <div class="stack-card">
+        <div class="stack-badge">${esc(t.abbr)}</div>
+        <span>${esc(t.name)}</span>
+      </div>`).join("");
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".tab-panel").forEach((p) => { p.hidden = p.id !== `panel-${btn.dataset.tab}`; });
+      });
     });
 
-    renderFilters();
-    renderProjects();
-  };
+    // Modal close
+    const close = () => { document.getElementById("detailOverlay").hidden = true; document.body.style.overflow = ""; };
+    document.getElementById("detailClose")?.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-  const renderGithub = (gh) => {
-    const grid = document.getElementById("githubStatsGrid");
-    const list = document.getElementById("latestReposList");
-    if (!grid || !list || !gh) return;
-    const t = gh.totals || {};
-    grid.innerHTML = [
-      { v: t.public_repos ?? 0, l: "Repositori Publik" },
-      { v: t.total_stars ?? 0, l: "Total Bintang" },
-      { v: t.accounts_tracked ?? 0, l: "Akun Terhubung" },
-      { v: gh.status === "ok" ? "Live" : "Cache", l: gh.synced_at_wib || "Terbaru" }
-    ].map((x) => `<div class="stat-tile"><span class="stat-value">${esc(x.v)}</span><span class="stat-label">${esc(x.l)}</span></div>`).join("");
-    const repos = gh.latest_repos || [];
-    list.innerHTML = repos.length ? repos.map((r) => `
-      <a class="repo-card" href="${esc(r.html_url)}" target="_blank" rel="noopener">
-        <div class="repo-head"><span class="repo-name">${esc(r.full_name || r.name)}</span><span class="repo-meta">★ ${esc(r.stars)}</span></div>
-        <p class="repo-desc">${esc(r.description)}</p>
-        <span class="repo-meta">${esc(r.language)}</span>
-      </a>`).join("") : `<div class="empty-state">Statistik repositori GitHub akan tampil otomatis setelah workflow berhasil berjalan.</div>`;
-  };
+    // Mobile nav
+    document.getElementById("navToggle")?.addEventListener("click", () => {
+      document.getElementById("navLinks")?.classList.toggle("open");
+    });
 
-  const init = async () => {
-    setupTheme();
-    setupNav();
-    document.getElementById("footerYear").textContent = String(new Date().getFullYear());
-    document.getElementById("projectSearch")?.addEventListener("input", (e) => { state.query = e.target.value; renderProjects(); });
-    document.getElementById("modalClose")?.addEventListener("click", closeModal);
-    document.getElementById("projectModal")?.addEventListener("click", (e) => { if (e.target.id === "projectModal") closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    // Contact form (mailto)
+    document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const msg = document.getElementById("cMessage").value.trim();
+      window.location.href = `mailto:${DEFAULT_DATA.profile.email}?subject=Pesan Portofolio dari ${encodeURIComponent(name)}&body=${encodeURIComponent(msg)}`;
+      toast("Membuka aplikasi email...");
+    });
 
-    const [pRes, gRes] = await Promise.allSettled([
-      fetch("./data/portfolio.json", { cache: "no-store" }),
-      fetch("./data/github_stats.json", { cache: "no-store" })
-    ]);
-    if (pRes.status === "fulfilled" && pRes.value.ok) {
-      state.portfolio = await pRes.value.json();
-      renderPortfolio(state.portfolio);
-    } else {
-      document.getElementById("heroSyncText").textContent = "Jalankan backend/sync_portfolio.py";
-    }
-    if (gRes.status === "fulfilled" && gRes.value.ok) {
-      state.github = await gRes.value.json();
-      renderGithub(state.github);
-    }
+    // Comments (localStorage)
+    renderComments();
+    document.getElementById("commentForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("cmName").value.trim();
+      const text = document.getElementById("cmText").value.trim();
+      if (!name || !text) return;
+      const items = JSON.parse(localStorage.getItem("ismail-portfolio-comments") || "[]");
+      items.unshift({ name, text });
+      localStorage.setItem("ismail-portfolio-comments", JSON.stringify(items));
+      e.target.reset();
+      renderComments();
+      toast("Komentar ditambahkan!");
+    });
   };
 
   document.addEventListener("DOMContentLoaded", init);

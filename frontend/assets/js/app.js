@@ -24,7 +24,7 @@
         title: "Analisis Potensi Energi Angin di Sumatera Utara",
         short: "Mengolah data angin ERA5 dengan Python, ArcGIS, dan wind rose untuk mengidentifikasi potensi PLTB.",
         desc: "Mengolah dan menganalisis data angin ERA5 untuk mengidentifikasi potensi energi angin sebagai dasar pengembangan PLTB. Menggunakan Python untuk ekstraksi dan analisis data, serta ArcGIS dan wind rose untuk visualisasi dan penentuan lokasi optimal turbin angin.",
-        image: "./assets/img/projects/energi-angin/hasil-1.png",
+        image: "./assets/img/projects/energi-angin/hasil-1.jpeg",
         demo: "",
         tech: ["Python", "ERA5", "ArcGIS", "Wind Rose"],
         features: [
@@ -33,9 +33,9 @@
           "Pemetaan spasial ArcGIS untuk menentukan lokasi optimal turbin angin."
         ],
         gallery: [
-          { src: "./assets/img/projects/energi-angin/hasil-1.png", caption: "Peta Potensi Kecepatan Angin Sumatera Utara", hint: "assets/img/projects/energi-angin/hasil-1.png" },
-          { src: "./assets/img/projects/energi-angin/hasil-2.png", caption: "Grafik Wind Rose Distribusi Arah Angin", hint: "assets/img/projects/energi-angin/hasil-2.png" },
-          { src: "./assets/img/projects/energi-angin/hasil-3.png", caption: "Penentuan Lokasi Optimal Turbin Angin (PLTB)", hint: "assets/img/projects/energi-angin/hasil-3.png" }
+          { src: "./assets/img/projects/energi-angin/hasil-1.jpeg", caption: "Peta Spasial Potensi Energi Sumatera Utara (ERA5 & ArcGIS)", hint: "assets/img/projects/energi-angin/hasil-1.jpeg" },
+          { src: "./assets/img/projects/energi-angin/hasil-2.jpeg", caption: "Grafik PDF & CDF Weibull Kecepatan Angin (m/s)", hint: "assets/img/projects/energi-angin/hasil-2.jpeg" },
+          { src: "./assets/img/projects/energi-angin/hasil-3.jpeg", caption: "Grafik PDF & CDF Rayleigh Kecepatan Angin (m/s)", hint: "assets/img/projects/energi-angin/hasil-3.jpeg" }
         ]
       },
       {

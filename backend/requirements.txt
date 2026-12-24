@@ -1,0 +1,2 @@
+# Menggunakan pustaka standar Python 3.12 (urllib, json, pathlib, datetime)
+# Tidak memerlukan paket eksternal agar pipeline CI/CD cepat dan minim gagal.

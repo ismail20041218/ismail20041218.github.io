@@ -1,0 +1,183 @@
+{
+  "profile": {
+    "brand": "Ismail.",
+    "name": "Ismail",
+    "initials": "IM",
+    "location": "Lampung, Indonesia",
+    "coords": "5.36° S · 105.31° E",
+    "badge": "Meteorologi & Sains Atmosfer",
+    "headline": "Menerjemahkan data atmosfer menjadi pemodelan & web interaktif.",
+    "lead": "Mahasiswa tingkat akhir (Semester 7) Meteorologi & Sains Atmosfer dengan fokus pada pemodelan cuaca numerik, kualitas udara, analisis iklim berbasis Python & geospasial, serta pembangunan dashboard cuaca otomatis.",
+    "email": "ismail.20041218@gmail.com",
+    "primary_github": "https://github.com/ismail20041218",
+    "github_accounts": ["ismail20041218", "ismail123290048"],
+    "featured_web_url": "https://cakrawalacuaca.my.id",
+    "featured_web_label": "Cakrawala Cuaca",
+    "photo_candidates": ["assets/img/foto.png", "assets/img/foto.jpg", "assets/img/foto.webp"]
+  },
+  "stats": [
+    {"value": "7", "label": "Proyek & Riset"},
+    {"value": "2", "label": "Web Publik"},
+    {"value": "6", "label": "Model Atmosfer"},
+    {"value": "BRIN", "label": "Kerja Praktik"}
+  ],
+  "about": {
+    "eyebrow": "01 · Tentang",
+    "title": "Menjembatani simulasi ilmiah dengan produk web yang siap diakses.",
+    "paragraphs": [
+      "Saya mendalami meteorologi terapan mulai dari kompilasi dan eksekusi model atmosfer di lingkungan Linux/WSL dan server komputasi, hingga pengolahan data reanalisis skala dekade seperti ERA5, GPM IMERG, GFS/GDAS, dan CMIP6.",
+      "Di luar komputasi dan pemetaan spasial resolusi tinggi, saya membangun pipeline Python otomatis serta aplikasi web cuaca dan agroklimat agar hasil analisis tidak berhenti di notebook atau laporan saja."
+    ],
+    "pillars": [
+      {"icon": "layers", "title": "Pemodelan & Dispersi", "desc": "Simulasi hujan ekstrem, kimia atmosfer, kualitas udara, dan trajektori polutan/abu vulkanik dengan WRF, WRF-Chem, AERMOD, dan HYSPLIT."},
+      {"icon": "sun", "title": "Iklim & Energi", "desc": "Analisis deret waktu ERA5 dan CMIP6 untuk potensi energi hibrida angin–surya serta kajian tutupan lahan dan Urban Heat Island."},
+      {"icon": "globe", "title": "Web & Otomasi", "desc": "Pengembangan web statis & Streamlit dengan pemisahan backend/frontend serta pipeline otomatis berbasis GitHub Actions."}
+    ]
+  },
+  "projects": [
+    {
+      "id": "cakrawala-cuaca",
+      "featured": true,
+      "title": "Cakrawala Cuaca",
+      "category": "Web & Dashboard",
+      "period": "Des 2026",
+      "theme": "ocean",
+      "icon": "globe",
+      "image_path": "assets/img/cakrawala-cuaca.png",
+      "summary": "Aplikasi web informasi cuaca untuk praktikum Meteorologi Terapan dengan pipeline backend Python otomatis lewat GitHub Actions, frontend peta interaktif, dan domain kustom HTTPS.",
+      "highlights": [
+        "Memisahkan backend (pipeline Python 3.12 pengolah GFS/ECMWF) dan frontend statis.",
+        "Otomasi GitHub Actions memperbarui data cuaca berkala tanpa membebani riwayat commit.",
+        "Tayang di GitHub Pages dengan domain kustom cakrawalacuaca.my.id (HTTPS aktif)."
+      ],
+      "datasets": ["GFS", "ECMWF", "GeoJSON"],
+      "stack": ["HTML / CSS / JS", "Python 3.12", "Leaflet", "GitHub Actions", "GitHub Pages"],
+      "links": [{"label": "Buka Web", "url": "https://cakrawalacuaca.my.id"}]
+    },
+    {
+      "id": "sobat-tani",
+      "featured": false,
+      "title": "Sobat Tani",
+      "category": "Web & Dashboard",
+      "period": "Mei–Jun 2026",
+      "theme": "emerald",
+      "icon": "sprout",
+      "image_path": "assets/img/sobat-tani.png",
+      "summary": "Dashboard agroklimat interaktif berbasis Streamlit untuk memantau siklus hidup hama pertanian memakai Growing Degree Days (GDD), curah hujan, indeks Niño, dan kelembapan relatif.",
+      "highlights": [
+        "Mengintegrasikan indikator GDD dengan anomali indeks Niño untuk pemantauan risiko hama.",
+        "Antarmuka ringan untuk eksplorasi deret waktu curah hujan dan kelembapan relatif."
+      ],
+      "datasets": ["Curah Hujan", "Indeks Niño", "RH"],
+      "stack": ["Python", "Streamlit", "Pandas", "Agroclimatology"],
+      "links": [{"label": "Buka Dashboard", "url": "https://dashboard-agroterpadu.streamlit.app"}]
+    },
+    {
+      "id": "energi-hibrida-sumatera",
+      "featured": false,
+      "title": "Potensi Energi Hibrida Angin & Surya Sumatera",
+      "category": "Iklim & Energi",
+      "period": "Nov–Des 2026",
+      "theme": "amber",
+      "icon": "sun",
+      "image_path": "assets/img/energi-hibrida.png",
+      "summary": "Evaluasi potensi energi hibrida di 10 provinsi Pulau Sumatera memakai data ERA5 per jam (2016–2025), kurva daya turbin angin Diamond 1500, model PV, dan indeks komposit hibrida.",
+      "highlights": [
+        "Mengolah deret waktu ERA5 (2016–2025) di 10 provinsi Pulau Sumatera.",
+        "Menghitung output turbin angin Diamond 1500 dan fotovoltaik ke dalam indeks komposit hibrida."
+      ],
+      "datasets": ["ERA5 (2016–2025)"],
+      "stack": ["xarray", "ERA5", "Diamond 1500", "PV Modeling", "GEE"],
+      "links": []
+    },
+    {
+      "id": "wrf-chem-tangerang",
+      "featured": false,
+      "title": "Simulasi WRF-Chem Kota Tangerang",
+      "category": "Pemodelan Atmosfer",
+      "period": "Des 2026",
+      "theme": "slate",
+      "icon": "wind",
+      "image_path": "assets/img/wrf-chem.png",
+      "summary": "Pemodelan kimia atmosfer permukaan untuk sebaran SO₂, O₃, NOx, dan PM₁₀ dengan perbandingan skenario emisi Inject dan Non-Inject pada 1–5 Agustus 2026.",
+      "highlights": [
+        "Mengekstrak lapisan permukaan (bottom_top=0) untuk selisih harian Inject − Non-Inject.",
+        "Pemetaan spasial dengan batas wilayah Dukcapil dan grafik tren harian."
+      ],
+      "datasets": ["WRF-Chem Output", "Dukcapil SHP"],
+      "stack": ["WRF-Chem", "Linux HPC", "NetCDF4", "wrf-python", "Cartopy"],
+      "links": []
+    },
+    {
+      "id": "hujan-ekstrem-malang",
+      "featured": false,
+      "title": "Hujan Ekstrem Kabupaten Malang",
+      "category": "Pemodelan Atmosfer",
+      "period": "Jul–Nov 2026",
+      "theme": "cobalt",
+      "icon": "cloud-rain",
+      "image_path": "assets/img/wrf-malang.png",
+      "summary": "Kerja Praktik afiliasi BRIN (KP_BRIN2): kajian hujan ekstrem 26 November–2 Desember 2024 lewat simulasi topografi WRF, GPM IMERG, ERA5, dan data Stasiun Geofisika Malang BMKG.",
+      "highlights": [
+        "Membandingkan eksperimen topografi WRF terhadap GPM IMERG dan observasi BMKG.",
+        "Menganalisis medan angin serta OLR ERA5 sebagai pemicu hujan puncak."
+      ],
+      "datasets": ["GPM IMERG", "ERA5", "BMKG Malang"],
+      "stack": ["WRF", "GPM IMERG", "ERA5", "Python", "BMKG Data"],
+      "links": []
+    },
+    {
+      "id": "aermod-hysplit",
+      "featured": false,
+      "title": "AERMOD Dumai & HYSPLIT Gunung Sinabung",
+      "category": "Pemodelan Atmosfer",
+      "period": "Nov 2026",
+      "theme": "teal",
+      "icon": "compass",
+      "image_path": "assets/img/aermod-hysplit.png",
+      "summary": "Pemodelan dispersi SO₂ di Dumai (AERMOD/AERMET View v14134, ERA5 2025) serta analisis klaster trajektori maju–mundur 3 dan 7 hari (HYSPLIT v5.3.0) Gunung Sinabung ke ArcGIS.",
+      "highlights": [
+        "Memproses data permukaan dan udara atas ERA5 2025 untuk simulasi sebaran SO₂ di Dumai.",
+        "Menghasilkan 4 klaster trajektori GFS/GDAS Gunung Sinabung yang diekspor ke shapefile ArcGIS."
+      ],
+      "datasets": ["ERA5 2025", "GFS / GDAS"],
+      "stack": ["AERMOD", "AERMET View", "HYSPLIT v5.3.0", "ArcGIS"],
+      "links": []
+    },
+    {
+      "id": "lulc-uhi",
+      "featured": false,
+      "title": "Dinamika LULC & Urban Heat Island Indonesia",
+      "category": "Iklim & Energi",
+      "period": "Jun 2026",
+      "theme": "sand",
+      "icon": "layers",
+      "image_path": "assets/img/lulc-uhi.png",
+      "summary": "Telaah literatur sistematis terhadap 15 jurnal ilmiah mengenai keterkaitan perubahan tutupan dan penggunaan lahan (LULC) terhadap fenomena Urban Heat Island (UHI) di Indonesia.",
+      "highlights": [
+        "Menyintesis 15 jurnal ilmiah terkait perubahan tutupan lahan dan suhu permukaan perkotaan.",
+        "Membandingkan metode penginderaan jauh antar kota besar Indonesia."
+      ],
+      "datasets": ["15 Jurnal Ilmiah"],
+      "stack": ["Systematic Review", "LULC", "UHI", "Remote Sensing"],
+      "links": []
+    }
+  ],
+  "experience": [
+    {"period": "Nov–Des 2026", "role": "Penyusunan Tugas Akhir — Energi Hibrida Sumatera", "org": "Meteorologi & Sains Atmosfer", "desc": "Merancang metodologi pemodelan potensi angin & surya (ERA5 2016–2025) di 10 provinsi Sumatera beserta indeks komposit hibrida."},
+    {"period": "Jul–Nov 2026", "role": "Kerja Praktik (KP_BRIN2) — Afiliasi BRIN", "org": "Badan Riset dan Inovasi Nasional", "desc": "Simulasi WRF topografi dan verifikasi GPM IMERG, ERA5, serta observasi BMKG untuk hujan ekstrem Kabupaten Malang."},
+    {"period": "Sep–Des 2026", "role": "Praktikum Meteorologi Terapan & Kualitas Udara", "org": "Laboratorium & Proyek Akademik", "desc": "Membangun Cakrawala Cuaca otomatis, menjalankan WRF-Chem Kota Tangerang, HYSPLIT Gunung Sinabung, dan AERMOD Dumai."},
+    {"period": "Mei 2026", "role": "Kompilasi WRF-DA & Ekstrem CMIP6 Papua", "org": "Riset & Komputasi Iklim", "desc": "Statistik kovarians gen_be pada WRF-DA v4.5 serta analisis indeks hujan ekstrem Rx1day/Rx5day CMIP6 (1981–2100)."}
+  ],
+  "skills": [
+    {"icon": "wind", "category": "Pemodelan Atmosfer & Dispersi", "items": ["WRF", "WRF-DA (v4.5)", "WRF-Chem", "AERMOD", "AERMET View", "HYSPLIT (v5.3.0)"]},
+    {"icon": "code", "category": "Python & Sains Data", "items": ["xarray", "netCDF4 & h5netcdf", "dask", "wrf-python", "metpy", "pandas & numpy", "matplotlib & cartopy", "geopandas & shapely", "windrose", "cdsapi & earthaccess"]},
+    {"icon": "globe", "category": "Geospasial & Dataset Iklim", "items": ["ERA5 Reanalysis", "GPM IMERG", "GFS & GDAS", "CMIP6", "Google Earth Engine", "ArcGIS", "Google Earth", "Google Colab"]},
+    {"icon": "server", "category": "Web, Linux & Deployment", "items": ["HTML / CSS / JS", "Leaflet", "Streamlit", "Git & GitHub Actions", "GitHub Pages", "Ubuntu (WSL)", "Remote Linux Server", "IDCloudHost DNS"]}
+  ],
+  "architecture": [
+    {"step": "01", "layer": "backend/", "title": "Pipeline Data Python 3.12", "desc": "Skrip sync_portfolio.py memvalidasi portfolio_source.json, mendeteksi aset gambar otomatis, dan menarik statistik GitHub API ke cache data/."},
+    {"step": "02", "layer": ".github/workflows/", "title": "Otomasi GitHub Actions", "desc": "Berjalan otomatis saat push ke main maupun jadwal mingguan untuk membangun JSON segar tanpa mengotori riwayat commit."},
+    {"step": "03", "layer": "frontend/", "title": "UI Statis Berbasis JSON", "desc": "Antarmuka ringan HTML/CSS/JS membaca frontend/data/*.json dengan filter, pencarian, modal detail, dan mode terang/gelap."}
+  ]
+}

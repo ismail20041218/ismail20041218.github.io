@@ -4,7 +4,7 @@
       brand: "Ismail.",
       name: "Ismail",
       email: "ismail.123290048@student.itera.ac.id",
-      photo_url: "./assets/img/foto.png"
+      photo_url: "./assets/img/foto.jpeg"
     },
     typing: [
       "Sains Atmosfer Student",

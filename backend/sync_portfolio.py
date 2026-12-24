@@ -11,7 +11,7 @@ SOURCE_PATH = ROOT_DIR / "backend" / "content" / "portfolio_source.json"
 CACHE_DIR = ROOT_DIR / "data"
 FRONTEND_DIR = ROOT_DIR / "frontend"
 FRONTEND_DATA_DIR = FRONTEND_DIR / "data"
-ALLOWED_CATEGORIES = {"Web & Dashboard", "Pemodelan Atmosfer", "Iklim & Energi"}
+ALLOWED_CATEGORIES = {"GIS & Hidrometeorologi", "Iklim & Energi", "Pemodelan Atmosfer", "Web & Dashboard"}
 MONTHS_ID = ["", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
 
 def now_wib_label() -> str:
@@ -82,7 +82,7 @@ def collect_github_stats(accounts: list[str]) -> dict[str, Any]:
     return {"status": "fallback", "synced_at_wib": now_wib_label(), "totals": {"public_repos": 0, "total_stars": 0, "followers": 0, "accounts_tracked": len(accounts)}, "accounts": [], "top_languages": [], "latest_repos": []}
 
 def validate_and_enrich(source: dict[str, Any]) -> dict[str, Any]:
-    for key in ("profile", "stats", "about", "projects", "experience", "skills", "architecture"):
+    for key in ("profile", "stats", "about", "education", "projects", "experience", "skills", "architecture"):
         if key not in source:
             raise ValueError(f"Key wajib hilang: {key}")
     data = json.loads(json.dumps(source))

@@ -24,13 +24,18 @@
         title: "Analisis Potensi Energi Angin di Sumatera Utara",
         short: "Mengolah data angin ERA5 dengan Python, ArcGIS, dan wind rose untuk mengidentifikasi potensi PLTB.",
         desc: "Mengolah dan menganalisis data angin ERA5 untuk mengidentifikasi potensi energi angin sebagai dasar pengembangan PLTB. Menggunakan Python untuk ekstraksi dan analisis data, serta ArcGIS dan wind rose untuk visualisasi dan penentuan lokasi optimal turbin angin.",
-        image: "./assets/img/projects/energi-angin-sumut.png",
+        image: "./assets/img/projects/energi-angin/hasil-1.png",
         demo: "",
         tech: ["Python", "ERA5", "ArcGIS", "Wind Rose"],
         features: [
           "Ekstraksi dan pengolahan deret waktu data angin ERA5 menggunakan Python.",
           "Visualisasi distribusi arah dan kecepatan angin menggunakan wind rose.",
           "Pemetaan spasial ArcGIS untuk menentukan lokasi optimal turbin angin."
+        ],
+        gallery: [
+          { src: "./assets/img/projects/energi-angin/hasil-1.png", caption: "Peta Potensi Kecepatan Angin Sumatera Utara", hint: "assets/img/projects/energi-angin/hasil-1.png" },
+          { src: "./assets/img/projects/energi-angin/hasil-2.png", caption: "Grafik Wind Rose Distribusi Arah Angin", hint: "assets/img/projects/energi-angin/hasil-2.png" },
+          { src: "./assets/img/projects/energi-angin/hasil-3.png", caption: "Penentuan Lokasi Optimal Turbin Angin (PLTB)", hint: "assets/img/projects/energi-angin/hasil-3.png" }
         ]
       },
       {
@@ -38,26 +43,35 @@
         title: "Pemetaan DAS dan Daerah Rawan Banjir Kota Bogor",
         short: "Analisis spasial berbasis DEM dan curah hujan untuk delineasi DAS serta identifikasi area berisiko banjir.",
         desc: "Mengembangkan peta Daerah Aliran Sungai (DAS) dan zona rawan banjir di Kota Bogor melalui analisis spasial berbasis DEM dan data curah hujan. Melakukan delineasi DAS, analisis flow direction dan slope, serta overlay data hidrometeorologi.",
-        image: "./assets/img/projects/das-bogor.png",
+        image: "./assets/img/projects/das-bogor/hasil-1.png",
         demo: "",
         tech: ["ArcGIS", "DEM", "Global Mapper", "Hidrometeorologi"],
         features: [
           "Delineasi Daerah Aliran Sungai (DAS) Kota Bogor berbasis DEM.",
           "Analisis flow direction, kemiringan lereng (slope), dan kontur.",
           "Overlay data curah hujan untuk identifikasi zona rawan banjir."
+        ],
+        gallery: [
+          { src: "./assets/img/projects/das-bogor/hasil-1.png", caption: "Peta Delineasi DAS Kota Bogor", hint: "assets/img/projects/das-bogor/hasil-1.png" },
+          { src: "./assets/img/projects/das-bogor/hasil-2.png", caption: "Peta Kemiringan Lereng (Slope) & Flow Direction", hint: "assets/img/projects/das-bogor/hasil-2.png" },
+          { src: "./assets/img/projects/das-bogor/hasil-3.png", caption: "Peta Zona Rawan Banjir Kota Bogor", hint: "assets/img/projects/das-bogor/hasil-3.png" }
         ]
       },
       {
         id: "project-template-3",
         title: "Project Slot #3 (Template)",
         short: "Tambahkan proyek berikutnya seperti Cakrawala Cuaca, WRF-Chem, atau Kerja Praktik BRIN di sini.",
-        desc: "Slot proyek cadangan agar grid 3 kolom selalu simetris seperti pada konsep referensi. Ubah teks dan tambahkan screenshot ke frontend/assets/img/projects/.",
-        image: "./assets/img/projects/project-3.png",
+        desc: "Slot proyek cadangan agar grid 3 kolom selalu simetris. Ubah teks di app.js dan masukkan foto hasilnya ke frontend/assets/img/projects/projek-3/.",
+        image: "./assets/img/projects/projek-3/hasil-1.png",
         demo: "https://cakrawalacuaca.my.id",
         tech: ["HTML", "CSS", "JavaScript", "Python"],
         features: [
-          "Siap dihubungkan dengan link Live Demo dan GitHub.",
-          "Mendukung gambar thumbnail otomatis dari folder assets/img/projects/."
+          "Mendukung banyak foto hasil proyek dengan thumbnail & zoom layar penuh.",
+          "Siap dihubungkan dengan link Live Demo dan GitHub."
+        ],
+        gallery: [
+          { src: "./assets/img/projects/projek-3/hasil-1.png", caption: "Hasil Proyek #3 — Foto 1", hint: "assets/img/projects/projek-3/hasil-1.png" },
+          { src: "./assets/img/projects/projek-3/hasil-2.png", caption: "Hasil Proyek #3 — Foto 2", hint: "assets/img/projects/projek-3/hasil-2.png" }
         ]
       }
     ],
@@ -110,17 +124,50 @@
     tick();
   };
 
+  const openLightbox = (src, caption) => {
+    let lb = document.getElementById("imgLightbox");
+    if (!lb) {
+      lb = document.createElement("div");
+      lb.id = "imgLightbox";
+      lb.className = "img-lightbox";
+      lb.hidden = true;
+      lb.innerHTML = `<button type="button" class="lightbox-close" aria-label="Tutup pratinjau">×</button><img alt="" /><p class="lightbox-caption"></p>`;
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb || e.target.closest(".lightbox-close")) lb.hidden = true;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !lb.hidden) {
+          lb.hidden = true;
+          e.stopImmediatePropagation();
+        }
+      }, true);
+      document.body.appendChild(lb);
+    }
+    const img = lb.querySelector("img");
+    img.src = src;
+    img.alt = caption || "";
+    lb.querySelector(".lightbox-caption").textContent = caption || "";
+    lb.hidden = false;
+  };
+
   const openDetail = (p) => {
     const overlay = document.getElementById("detailOverlay");
     const box = document.getElementById("detailContent");
     if (!overlay || !box) return;
+
+    const gallery = (p.gallery && p.gallery.length)
+      ? p.gallery
+      : [{ src: p.image, caption: p.title, hint: (p.image || "").replace(/^\.\//, "") }];
+
+    let activeIdx = 0;
+
     box.innerHTML = `
       <div>
         <h2 class="detail-title grad-text" id="detailTitle">${esc(p.title)}</h2>
         <p class="detail-desc">${esc(p.desc)}</p>
         <div class="detail-stats">
           <div class="detail-stat-box"><strong>${p.tech.length}</strong><span>Total Teknologi</span></div>
-          <div class="detail-stat-box"><strong>${p.features.length}</strong><span>Fitur Utama</span></div>
+          <div class="detail-stat-box"><strong>${gallery.length}</strong><span>Foto Hasil</span></div>
         </div>
         <div class="hero-btns">
           ${p.demo ? `<a class="btn-grad" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : ""}
@@ -129,14 +176,91 @@
         <div class="pill-row">${p.tech.map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div>
       </div>
       <div>
-        <div class="project-thumb" style="border-radius:16px;height:220px;border:1px solid var(--border)">
-          <span class="thumb-label">${esc(p.title)}</span>
+        <div class="detail-gallery">
+          <div class="gallery-stage">
+            <div class="gallery-ph">
+              <span style="font-size:1.6rem">🖼️</span>
+              <strong id="galleryPhTitle"></strong>
+              <span id="galleryPhHint"></span>
+            </div>
+            <img id="galleryMainImg" alt="" hidden />
+            ${gallery.length > 1 ? `
+              <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Foto sebelumnya">‹</button>
+              <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Foto berikutnya">›</button>
+              <span class="gallery-counter" id="galleryCounter"></span>
+            ` : ""}
+          </div>
+          <div class="gallery-caption-bar">
+            <span id="galleryCaption"></span>
+            <span class="gallery-zoom-hint" id="galleryZoomHint" hidden>Klik foto untuk perbesar</span>
+          </div>
+          ${gallery.length > 1 ? `
+            <div class="gallery-thumbs">
+              ${gallery.map((g, i) => `
+                <button type="button" class="gallery-thumb-btn${i === 0 ? " active" : ""}" data-gidx="${i}" aria-label="${esc(g.caption || `Foto ${i + 1}`)}">
+                  <span>#${i + 1}</span>
+                  <img src="${esc(g.src)}" alt="${esc(g.caption || "")}" onerror="this.remove()" />
+                </button>`).join("")}
+            </div>
+          ` : ""}
         </div>
         <div class="detail-features">
           <h4>☆ Key Features</h4>
           <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
         </div>
       </div>`;
+
+    const mainImg = box.querySelector("#galleryMainImg");
+    const phTitle = box.querySelector("#galleryPhTitle");
+    const phHint = box.querySelector("#galleryPhHint");
+    const captionEl = box.querySelector("#galleryCaption");
+    const counterEl = box.querySelector("#galleryCounter");
+    const zoomHint = box.querySelector("#galleryZoomHint");
+
+    const showSlide = (idx) => {
+      activeIdx = (idx + gallery.length) % gallery.length;
+      const item = gallery[activeIdx];
+      const expectedSrc = item.src;
+      phTitle.textContent = item.caption || `Foto Hasil #${activeIdx + 1}`;
+      phHint.textContent = `Upload: ${item.hint || expectedSrc.replace(/^\.\//, "")}`;
+      captionEl.textContent = item.caption || `Foto Hasil #${activeIdx + 1}`;
+      if (counterEl) counterEl.textContent = `${activeIdx + 1} / ${gallery.length}`;
+      zoomHint.hidden = true;
+      mainImg.hidden = true;
+      mainImg.onload = () => {
+        if (mainImg.getAttribute("src") !== expectedSrc) return;
+        mainImg.hidden = false;
+        zoomHint.hidden = false;
+      };
+      mainImg.onerror = () => {
+        mainImg.hidden = true;
+        zoomHint.hidden = true;
+      };
+      mainImg.alt = item.caption || p.title;
+      mainImg.src = expectedSrc;
+
+      box.querySelectorAll(".gallery-thumb-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === activeIdx);
+      });
+    };
+
+    mainImg.addEventListener("click", () => {
+      if (!mainImg.hidden) openLightbox(gallery[activeIdx].src, gallery[activeIdx].caption || p.title);
+    });
+    box.querySelector("#galleryPrev")?.addEventListener("click", () => showSlide(activeIdx - 1));
+    box.querySelector("#galleryNext")?.addEventListener("click", () => showSlide(activeIdx + 1));
+    box.querySelectorAll(".gallery-thumb-btn").forEach((b) => {
+      b.addEventListener("click", () => showSlide(Number(b.dataset.gidx)));
+    });
+
+    overlay.onclick = (e) => {
+      if (e.target === overlay) {
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+      }
+    };
+
+    showSlide(0);
     overlay.hidden = false;
     document.body.style.overflow = "hidden";
   };
@@ -179,27 +303,38 @@
     // Projects
     const pGrid = document.getElementById("projectsGrid");
     pGrid.innerHTML = DEFAULT_DATA.projects.map((p) => `
-      <article class="project-card">
+      <article class="project-card" data-id="${esc(p.id)}" role="button" tabindex="0">
         <div class="project-thumb">
           <span class="thumb-label">${esc(p.title)}</span>
-          <img src="${esc(p.image)}" alt="${esc(p.title)}" onerror="this.remove()" loading="lazy" />
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" onerror="this.remove()" />
         </div>
         <div class="project-body">
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.short)}</p>
           <div class="project-actions">
-            ${p.demo ? `<a class="link-demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : `<span style="font-size:0.78rem;color:var(--muted)">Preview Ready</span>`}
+            ${p.demo ? `<a class="link-demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo ↗</a>` : `<span style="font-size:0.78rem;color:var(--muted)">${(p.gallery || []).length} Foto Hasil</span>`}
             <button type="button" class="btn-details" data-id="${esc(p.id)}">Details →</button>
           </div>
         </div>
       </article>`).join("");
 
-    pGrid.querySelectorAll("[data-id]").forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const found = DEFAULT_DATA.projects.find((x) => x.id === btn.dataset.id);
+    pGrid.querySelectorAll(".project-card").forEach((card) => {
+      const openCard = () => {
+        const found = DEFAULT_DATA.projects.find((x) => x.id === card.dataset.id);
         if (found) openDetail(found);
-      })
-    );
+      };
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a")) return;
+        openCard();
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("a, button")) return;
+          e.preventDefault();
+          openCard();
+        }
+      });
+    });
 
     // Certificates (placeholder template + auto image)
     document.getElementById("certsGrid").innerHTML = DEFAULT_DATA.certificates.map((c) => `

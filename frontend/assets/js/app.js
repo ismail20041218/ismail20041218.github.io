@@ -209,7 +209,7 @@
           <strong>${esc(c.title)}</strong>
           <span>${esc(c.sub)}</span>
         </div>
-        <img src="${esc(c.img)}" alt="${esc(c.title)}" onerror="this.remove()" loading="lazy" />
+        <img src="${esc(c.img)}" alt="${esc(c.title)}" onerror="this.remove()" />
       </div>`).join("");
 
     // Tech Stack

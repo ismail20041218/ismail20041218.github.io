@@ -915,3 +915,10 @@ button, input, textarea { font-family: inherit; }
     grid-template-columns: 1fr;
   }
 }
+
+/* === Org Gallery 5-item Balance === */
+.org-gallery-2 .org-photo:last-child:nth-child(odd):not(:has(img)) {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 150px;
+}

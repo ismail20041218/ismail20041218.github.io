@@ -417,8 +417,9 @@
       photos: [
         { label: "Ramah Tamah HMME ITB — Sesi Kegiatan", hint: "assets/img/org/ramtam-itb-1.jpeg", src: "./assets/img/org/ramtam-itb-1.jpeg" },
         { label: "Ramah Tamah HMME ITB — Foto Bersama", hint: "assets/img/org/ramtam-itb-2.jpeg", src: "./assets/img/org/ramtam-itb-2.jpeg" },
-        { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" },
-        { label: "HIMASAKA Visit 2025", hint: "assets/img/org/himasaka-3.jpg", src: "./assets/img/org/himasaka-3.jpg" }
+        { label: "HIMASAKA Visit 2025 — Kunjungan BMKG", hint: "assets/img/org/himasaka-visit-1.jpeg", src: "./assets/img/org/himasaka-visit-1.jpeg" },
+        { label: "HIMASAKA Visit 2025 — Taman Agro Modern", hint: "assets/img/org/himasaka-visit-2.jpeg", src: "./assets/img/org/himasaka-visit-2.jpeg" },
+        { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" }
       ]
     },
     {
@@ -471,7 +472,7 @@
     };
 
     wrap.innerHTML = ORG_DATA.map((o) => {
-      const gridCls = o.photos.length === 4 || o.photos.length === 2 ? "org-gallery org-gallery-2" : "org-gallery";
+      const gridCls = o.photos.length >= 2 && o.photos.length !== 3 ? "org-gallery org-gallery-2" : "org-gallery";
       return `
       <article class="org-card">
         <div class="org-head">

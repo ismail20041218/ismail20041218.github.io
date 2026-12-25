@@ -417,8 +417,8 @@
       photos: [
         { label: "Ramah Tamah HMME ITB — Sesi Kegiatan", hint: "assets/img/org/ramtam-itb-1.jpeg", src: "./assets/img/org/ramtam-itb-1.jpeg" },
         { label: "Ramah Tamah HMME ITB — Foto Bersama", hint: "assets/img/org/ramtam-itb-2.jpeg", src: "./assets/img/org/ramtam-itb-2.jpeg" },
-        { label: "HIMASAKA Visit 2025 — Kunjungan BMKG", hint: "assets/img/org/himasaka-visit-1.jpeg", src: "./assets/img/org/himasaka-visit-1.jpeg" },
-        { label: "HIMASAKA Visit 2025 — Taman Agro Modern", hint: "assets/img/org/himasaka-visit-2.jpeg", src: "./assets/img/org/himasaka-visit-2.jpeg" },
+        { label: "HIMASAKA Visit 2025 — Kunjungan ke BMKG Maritim Lampung", hint: "assets/img/org/himasaka-visit-1.jpeg", src: "./assets/img/org/himasaka-visit-1.jpeg" },
+        { label: "HIMASAKA Visit 2025 — BRMP Lampung (Balai Besar Penerapan Modernisasi Pertanian Lampung)", hint: "assets/img/org/himasaka-visit-2.jpeg", src: "./assets/img/org/himasaka-visit-2.jpeg" },
         { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" }
       ]
     },

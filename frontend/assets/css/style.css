@@ -875,3 +875,43 @@ button, input, textarea { font-family: inherit; }
     min-height: 220px;
   }
 }
+
+/* === Org Gallery 2x2 & Zoom === */
+.org-gallery-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.org-photo {
+  aspect-ratio: 3 / 2;
+}
+.org-photo img {
+  z-index: 2;
+  object-fit: cover;
+  object-position: center;
+}
+.org-photo-cap {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 0.55rem 0.75rem;
+  background: linear-gradient(transparent, rgba(3, 0, 20, 0.88));
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: left;
+}
+.org-photo:has(img) {
+  border-style: solid;
+  border-color: var(--border);
+  cursor: zoom-in;
+}
+.org-photo:has(img) .org-photo-cap {
+  display: block;
+}
+@media (max-width: 640px) {
+  .org-gallery-2 {
+    grid-template-columns: 1fr;
+  }
+}

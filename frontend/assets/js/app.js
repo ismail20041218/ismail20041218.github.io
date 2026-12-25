@@ -415,7 +415,8 @@
         "HIMASAKA Visit 2025"
       ],
       photos: [
-        { label: "Ramah Tamah HMME ITB", hint: "assets/img/org/himasaka-1.jpg", src: "./assets/img/org/himasaka-1.jpg" },
+        { label: "Ramah Tamah HMME ITB — Sesi Kegiatan", hint: "assets/img/org/ramtam-itb-1.jpeg", src: "./assets/img/org/ramtam-itb-1.jpeg" },
+        { label: "Ramah Tamah HMME ITB — Foto Bersama", hint: "assets/img/org/ramtam-itb-2.jpeg", src: "./assets/img/org/ramtam-itb-2.jpeg" },
         { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" },
         { label: "HIMASAKA Visit 2025", hint: "assets/img/org/himasaka-3.jpg", src: "./assets/img/org/himasaka-3.jpg" }
       ]
@@ -442,7 +443,36 @@
   const renderOrganizations = () => {
     const wrap = document.getElementById("orgList");
     if (!wrap) return;
-    wrap.innerHTML = ORG_DATA.map((o) => `
+
+    const showOrgZoom = (src, caption) => {
+      let lb = document.getElementById("imgLightbox");
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.id = "imgLightbox";
+        lb.className = "img-lightbox";
+        lb.hidden = true;
+        lb.innerHTML = `<button type="button" class="lightbox-close" aria-label="Tutup pratinjau">×</button><img alt="" /><p class="lightbox-caption"></p>`;
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb || e.target.closest(".lightbox-close")) lb.hidden = true;
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !lb.hidden) {
+            lb.hidden = true;
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        document.body.appendChild(lb);
+      }
+      const img = lb.querySelector("img");
+      img.src = src;
+      img.alt = caption || "";
+      lb.querySelector(".lightbox-caption").textContent = caption || "";
+      lb.hidden = false;
+    };
+
+    wrap.innerHTML = ORG_DATA.map((o) => {
+      const gridCls = o.photos.length === 4 || o.photos.length === 2 ? "org-gallery org-gallery-2" : "org-gallery";
+      return `
       <article class="org-card">
         <div class="org-head">
           <div>
@@ -454,17 +484,28 @@
         <p class="org-desc">${o.desc}</p>
         <ul class="org-highlights">${o.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
         <p class="org-gallery-title">Dokumentasi Kegiatan</p>
-        <div class="org-gallery">
+        <div class="${gridCls}">
           ${o.photos.map((ph) => `
-            <div class="org-photo">
+            <div class="org-photo" data-src="${ph.src}" data-label="${ph.label}">
               <div class="org-photo-ph">
                 <span style="font-size:1.35rem">📷</span>
                 <strong>${ph.label}</strong>
                 <span>${ph.hint}</span>
               </div>
-              <img src="${ph.src}" alt="${ph.label}" onerror="this.remove()" loading="lazy" />
+              <img src="${ph.src}" alt="${ph.label}" onerror="this.remove()" />
+              <span class="org-photo-cap">${ph.label}</span>
             </div>`).join("")}
         </div>
-      </article>`).join("");
+      </article>`;
+    }).join("");
+
+    wrap.querySelectorAll(".org-photo").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        if (img && img.complete && img.naturalWidth > 0) {
+          showOrgZoom(card.dataset.src, card.dataset.label);
+        }
+      });
+    });
   };
   document.addEventListener("DOMContentLoaded", renderOrganizations);

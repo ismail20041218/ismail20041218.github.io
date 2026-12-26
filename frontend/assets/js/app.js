@@ -7,9 +7,9 @@
       photo_url: "./assets/img/foto.jpeg"
     },
     typing: [
-      "Sains Atmosfer Student",
-      "Weather & Climate Modeling",
-      "ERA5 & GIS Analysis"
+      "Analisis Cuaca & Iklim",
+      "Pemodelan Atmosfer",
+      "Pemetaan Spasial"
     ],
     aboutText:
       "Mahasiswa aktif Program Studi Sains Atmosfer Institut Teknologi Sumatera (ITERA) dengan minat pada analisis serta pemodelan cuaca dan iklim. Di bidang organisasi, saya aktif sebagai Staf Ahli Hubungan Luar HIMASAKA Arkananta yang menjembatani relasi dan kunjungan antarhimpunan, serta Staf Ahli Divisi Tari dan Humas Eksternal IKM ITERA yang menangani penampilan seni, kepanitiaan, dan komunikasi eksternal acara kampus.",
@@ -280,9 +280,6 @@
     document.getElementById("year").textContent = String(new Date().getFullYear());
     document.getElementById("aboutText").textContent = DEFAULT_DATA.aboutText;
     startTyping(DEFAULT_DATA.typing);
-
-    // Hide splash after 1.7s
-    setTimeout(() => document.getElementById("splash")?.classList.add("done"), 1700);
 
     // Auto-load photo if exists
     const ring = document.getElementById("photoRing");

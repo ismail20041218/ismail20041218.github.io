@@ -419,7 +419,8 @@
         { label: "Ramah Tamah HMME ITB — Foto Bersama", hint: "assets/img/org/ramtam-itb-2.jpeg", src: "./assets/img/org/ramtam-itb-2.jpeg" },
         { label: "HIMASAKA Visit 2025 — Kunjungan ke BMKG Maritim Lampung", hint: "assets/img/org/himasaka-visit-1.jpeg", src: "./assets/img/org/himasaka-visit-1.jpeg" },
         { label: "HIMASAKA Visit 2025 — BRMP Lampung (Balai Besar Penerapan Modernisasi Pertanian Lampung)", hint: "assets/img/org/himasaka-visit-2.jpeg", src: "./assets/img/org/himasaka-visit-2.jpeg" },
-        { label: "HIMASAKA Mengabdi 2025", hint: "assets/img/org/himasaka-2.jpg", src: "./assets/img/org/himasaka-2.jpg" }
+        { label: "HIMASAKA Mengabdi 2025 — Foto 1", hint: "assets/img/org/himasaka-mengabdi-1.jpeg", src: "./assets/img/org/himasaka-mengabdi-1.jpeg" },
+        { label: "HIMASAKA Mengabdi 2025 — Foto 2", hint: "assets/img/org/himasaka-mengabdi-2.jpeg", src: "./assets/img/org/himasaka-mengabdi-2.jpeg" }
       ]
     },
     {
@@ -434,9 +435,12 @@
         "Kasubdiv Humas Eksternal Dies IKM ITERA ke-10"
       ],
       photos: [
-        { label: "CUI PPLK 2024 / 2025", hint: "assets/img/org/ikm-1.jpg", src: "./assets/img/org/ikm-1.jpg" },
-        { label: "ITERA Art Contest", hint: "assets/img/org/ikm-2.jpg", src: "./assets/img/org/ikm-2.jpg" },
-        { label: "IKM Baliak Nagari / Dies", hint: "assets/img/org/ikm-3.jpg", src: "./assets/img/org/ikm-3.jpg" }
+        { label: "CUI PPLK 2024 / 2025 — Foto 1", hint: "assets/img/org/cui-pplk-1.jpeg", src: "./assets/img/org/cui-pplk-1.jpeg" },
+        { label: "CUI PPLK 2024 / 2025 — Foto 2", hint: "assets/img/org/cui-pplk-2.jpeg", src: "./assets/img/org/cui-pplk-2.jpeg" },
+        { label: "ITERA Art Contest — Foto 1", hint: "assets/img/org/itera-art-contest-1.jpeg", src: "./assets/img/org/itera-art-contest-1.jpeg" },
+        { label: "ITERA Art Contest — Foto 2", hint: "assets/img/org/itera-art-contest-2.jpeg", src: "./assets/img/org/itera-art-contest-2.jpeg" },
+        { label: "IKM Baliak Nagari 2025", hint: "assets/img/org/ikm-baliak-nagari-2025.jpeg", src: "./assets/img/org/ikm-baliak-nagari-2025.jpeg" },
+        { label: "Dies IKM ITERA ke-10", hint: "assets/img/org/dies-ikm-itera-10.jpeg", src: "./assets/img/org/dies-ikm-itera-10.jpeg" }
       ]
     }
   ];
@@ -510,3 +514,4 @@
     });
   };
   document.addEventListener("DOMContentLoaded", renderOrganizations);
+
